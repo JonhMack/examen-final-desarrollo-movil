@@ -1,0 +1,7 @@
+{
+  "name": "examen-final",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

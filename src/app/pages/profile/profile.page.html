@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+    <ion-item>
+      <ion-label position="stacked">Nombre</ion-label>
+      <ion-input formControlName="nombre"></ion-input>
+    </ion-item>
+    <div *ngIf="profileForm.get('nombre')?.touched && profileForm.get('nombre')?.invalid">
+      <small>Nombre requerido</small>
+    </div>
+
+    <ion-item>
+      <ion-label position="stacked">Apellido</ion-label>
+      <ion-input formControlName="apellido"></ion-input>
+    </ion-item>
+    <div *ngIf="profileForm.get('apellido')?.touched && profileForm.get('apellido')?.invalid">
+      <small>Apellido requerido</small>
+    </div>
+
+    <ion-item>
+      <ion-label position="stacked">Correo</ion-label>
+      <ion-input type="email" formControlName="correo"></ion-input>
+    </ion-item>
+    <div *ngIf="profileForm.get('correo')?.touched && profileForm.get('correo')?.invalid">
+      <small *ngIf="profileForm.get('correo')?.errors?.required">Correo requerido</small>
+      <small *ngIf="profileForm.get('correo')?.errors?.email">Formato inválido</small>
+    </div>
+
+    <ion-button expand="block" type="submit" class="ion-margin-top">Guardar perfil (console)</ion-button>
+  </form>
+</ion-content>
